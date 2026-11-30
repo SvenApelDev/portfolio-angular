@@ -13,6 +13,7 @@ header("Content-Type: application/json; charset=utf-8");
 
 // >>> DEINE EMAIL HIER EINTRAGEN <<<
 $siteEmail = "svenapel@web.de";
+$senderEmail = "noreply@sven-apel.de";
 
 switch ($_SERVER['REQUEST_METHOD']) {
 
@@ -64,9 +65,9 @@ switch ($_SERVER['REQUEST_METHOD']) {
         $headers = [];
         $headers[] = 'MIME-Version: 1.0';
         $headers[] = 'Content-type: text/html; charset=utf-8';
-        $headers[] = 'From: Website Kontakt <' . $siteEmail . '>';
+        $headers[] = 'From: Website Kontakt <' . $senderEmail . '>';
         $headers[] = 'Reply-To: ' . $email;
-        $headers[] = 'Return-Path: ' . $siteEmail;
+        $headers[] = 'Return-Path: ' . $senderEmail;
 
         // Send mail
         $success = mail(
@@ -74,7 +75,7 @@ switch ($_SERVER['REQUEST_METHOD']) {
             $subject,
             $mailBody,
             implode("\r\n", $headers),
-            '-f ' . $siteEmail
+            '-f ' . $senderEmail
         );
 
         if ($success) {
